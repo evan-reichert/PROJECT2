@@ -11,4 +11,8 @@ PORT = 65432
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     s.connect((HOST, PORT))
+
+    # User enters the file path and then sends encoded file path to server
+    file_path = input("Enter the desired file path: ")
+    s.sendall(file_path.encode())
     

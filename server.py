@@ -16,4 +16,16 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     conn, addr = s.accept()
     with conn:
         print(f"Connected by {addr}")
-        file = str(input("Enter the desired file path: "))
+        file = conn.recv(1024)
+
+        # Ensure file path has been received
+        if not file:
+            print(f"No file path was received")
+
+        # Ensure received file path is a string
+        else: 
+            try:
+                file = file.decode()
+                print(file)
+            except ValueError:
+                conn.sendall(b"Invalid input, must be a string file path value")
