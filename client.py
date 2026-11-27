@@ -4,3 +4,11 @@ import socket
     # This means that the client is to ask for a file from the server
     # The server should then find the file and send it back to the client
     # Upon sending the file, the client should then receive it and save it locally
+
+# Host and port numbers for the connection
+HOST = "127.0.0.1"
+PORT = 65432
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    s.connect((HOST, PORT))
+    
