@@ -1,4 +1,5 @@
 import socket
+import os
 
 # I have gone with the TCP File Transfer Project
     # This means that the client is to ask for a file from the server
@@ -15,4 +16,21 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     # User enters the file path and then sends encoded file path to server
     file_path = input("Enter the desired file path: ")
     s.sendall(file_path.encode())
+
+    # Save the received file locally as the client
+    with open(file_path, "wb") as f:
+        while True:
+            # Read file bytes
+            bytes_read = s.recv(4096)
+
+            # Finish reading
+            if not bytes_read:
+                break
+
+            # Write data from received file
+            f.write(bytes_read)
+
+
+s.close()
+print(f"File received: {file_path}")
     

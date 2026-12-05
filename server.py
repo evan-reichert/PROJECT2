@@ -27,5 +27,23 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             try:
                 file = file.decode()
                 print(file)
-            except ValueError:
+            except UnicodeDecodeError:
                 conn.sendall(b"Invalid input, must be a string file path value")
+
+        # Open the file in binary mode, and ensure the file path also exists
+        try:
+            with open(file, "rb") as f:
+                while True:
+                    # Read file bytes and ensure at most buffer size
+                    bytes_read = f.read(4096)
+
+                    # Read the whole file, stop when done
+                    if not bytes_read:
+                        break
+
+                    # Send the bytes to the client
+                    conn.sendall(bytes_read)
+                    
+        # Error handle if the file path doesn't exist
+        except FileNotFoundError:
+            conn.sendall(b"Invalid file path, does not exist")
