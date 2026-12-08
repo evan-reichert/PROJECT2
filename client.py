@@ -19,21 +19,23 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     # User enters the save directory
     save_directory = input("Enter the directory for saving the file: ")
 
+    # Send the requested file path to the server
+    s.sendall(file_path.encode())
+
     # Ensure that we aren't writing to the original file path
     start = 1
     save_to = f"test{start}.txt"
     full_path = Path(save_directory + "/" + save_to)
-    print(full_path)
     while full_path.exists():
         start += 1
         save_to = f"test{start}.txt"
-        break
-    
-    # Send the requested file path to the server
-    s.sendall(file_path.encode())
+        full_path = Path(save_directory + "/" + save_to)
+
+    # Print the path
+    print(f"\nFile is being saved to: {full_path}\n")
 
     # Save the received file locally as the client
-    with open(save_to, "wb") as f:
+    with open(full_path, "wb") as f:
         while True:
             # Read file bytes
             bytes_read = s.recv(4096)

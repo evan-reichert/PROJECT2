@@ -1,1 +1,0 @@
-Hello, this is a test text file. We will be using this to ensure the program runs properly.
