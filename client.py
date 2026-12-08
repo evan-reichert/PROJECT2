@@ -1,4 +1,5 @@
 import socket
+from pathlib import Path
 
 # I have gone with the TCP File Transfer Project
     # This means that the client is to ask for a file from the server
@@ -15,10 +16,15 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     # User enters the file path and then sends encoded file path to server
     file_path = input("Enter the desired file path: ")
 
+    # User enters the save directory
+    save_directory = input("Enter the directory for saving the file: ")
+
     # Ensure that we aren't writing to the original file path
     start = 1
     save_to = f"test{start}.txt"
-    while save_to:
+    full_path = Path(save_directory + "/" + save_to)
+    print(full_path)
+    while full_path.exists():
         start += 1
         save_to = f"test{start}.txt"
         break
