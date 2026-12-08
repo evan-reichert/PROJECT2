@@ -22,13 +22,13 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         if not file:
             print(f"No file path was received")
 
-        # Ensure received file path is a string
+        # Ensure received file path is valid
         else: 
             try:
                 file = file.decode()
                 print(file)
             except UnicodeDecodeError:
-                conn.sendall(b"Invalid input, must be a string file path value")
+                conn.sendall(b"Invalid input, must be a valid file path value")
 
         # Open the file in binary mode, and ensure the file path also exists
         try:
