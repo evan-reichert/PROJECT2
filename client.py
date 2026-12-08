@@ -13,8 +13,14 @@ PORT = 65432
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     s.connect((HOST, PORT))
 
-    # User enters the file path and then sends encoded file path to server
-    file_path = input("Enter the desired file path: ")
+    # User enters the file path (without the file name) and then sends encoded file path to server
+    file_path_incomplete = input("Enter the desired file path (minus the file name): ")
+
+    # User enters the file name
+    file_name = input("Enter the file name: ")
+
+    # Combine to get the full file path
+    file_path = file_path_incomplete + "/" + file_name
 
     # User enters the save directory
     save_directory = input("Enter the directory for saving the file: ")
@@ -24,7 +30,13 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
 
     # Ensure that we aren't writing to the original file path
     start = 1
-    save_to = f"test{start}.txt"
+    save_to_split = file_name.split(".")
+
+    # Split on the period and ensure we can increment after the first list index. This is how we can save any file type, not just .txt files
+    for i in save_to_split:
+        save_to = save_to_split[0] + str(start) + save_to_split[1]
+
+    # Now we loop through and check if the path already exists
     full_path = Path(save_directory + "/" + save_to)
     while full_path.exists():
         start += 1
