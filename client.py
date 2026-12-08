@@ -16,8 +16,13 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     file_path = input("Enter the desired file path: ")
 
     # Ensure that we aren't writing to the original file path
-    save_to = "test1.txt"
-
+    start = 1
+    save_to = f"test{start}.txt"
+    while save_to:
+        start += 1
+        save_to = f"test{start}.txt"
+        break
+    
     # Send the requested file path to the server
     s.sendall(file_path.encode())
 
