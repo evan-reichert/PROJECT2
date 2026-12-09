@@ -16,34 +16,38 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     conn, addr = s.accept()
     with conn:
         print(f"Connected by {addr}")
-        file = conn.recv(1024)
+        while True:
+            file = conn.recv(1024)
 
-        # Ensure file path has been received
-        if not file:
-            print(f"No file path was received")
+            # Ensure file path has been received
+            if not file:
+                print(f"No file path was received")
+                break
 
-        # Ensure received file path is valid
-        else: 
+            # Ensure received file path is valid
+            else: 
+                try:
+                    file = file.decode()
+                    print(file)
+                except UnicodeDecodeError:
+                    conn.sendall(b"Invalid input, must be a valid file path value")
+                    continue
+
+            # Open the file in binary mode, and ensure the file path also exists
             try:
-                file = file.decode()
-                print(file)
-            except UnicodeDecodeError:
-                conn.sendall(b"Invalid input, must be a valid file path value")
+                with open(file, "rb") as f:
+                    while True:
+                        # Read file bytes and ensure at most buffer size
+                        bytes_read = f.read(4096)
 
-        # Open the file in binary mode, and ensure the file path also exists
-        try:
-            with open(file, "rb") as f:
-                while True:
-                    # Read file bytes and ensure at most buffer size
-                    bytes_read = f.read(4096)
+                        # Read the whole file, stop when done
+                        if not bytes_read:
+                            break
 
-                    # Read the whole file, stop when done
-                    if not bytes_read:
-                        break
-
-                    # Send the bytes to the client
-                    conn.sendall(bytes_read)
-                    
-        # Error handle if the file path doesn't exist
-        except FileNotFoundError:
-            conn.sendall(b"Invalid file path, does not exist")
+                        # Send the bytes to the client
+                        conn.sendall(bytes_read)
+                        
+            # Error handle if the file path doesn't exist
+            except FileNotFoundError:
+                conn.sendall(b"Invalid file path, does not exist")
+                continue
