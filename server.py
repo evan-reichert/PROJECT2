@@ -46,6 +46,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
 
                         # Send the bytes to the client
                         conn.sendall(bytes_read)
+                # Break out of the overarching while loop
+                break
                         
             # Error handle if the file path doesn't exist
             except FileNotFoundError:
