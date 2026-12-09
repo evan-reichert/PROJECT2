@@ -34,13 +34,13 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
 
     # Split on the period and ensure we can increment after the first list index. This is how we can save any file type, not just .txt files
     for i in save_to_split:
-        save_to = save_to_split[0] + str(start) + save_to_split[1]
+        save_to = save_to_split[0] + str(start) + "." + save_to_split[1]
 
     # Now we loop through and check if the path already exists
     full_path = Path(save_directory + "/" + save_to)
     while full_path.exists():
         start += 1
-        save_to = f"test{start}.txt"
+        save_to = save_to_split[0] + str(start) + "." + save_to_split[1]
         full_path = Path(save_directory + "/" + save_to)
 
     # Print the path
